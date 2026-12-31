@@ -1,0 +1,20 @@
+﻿metric_key,definition,applies_to,dimensions,source,status_or_note
+ab2,AB2买家日去重,所有适用渠道,日/渠道/策略/消息类型/平台,metrics_layer.active_buyers,日报有；strategy-id待接
+ab,AB买家日去重,所有适用渠道,同AB2,metrics_layer.active_buyers,已可用；策略拆分待接
+uv,Web+App，跨渠道组不去重,EDM/Push（待核）,日/渠道/平台；策略漏斗,metrics_layer.ga_user_metrics（email）,Push表待树伟确认
+mtd_sum,当月每日去重数之和,AB/AB2,月/渠道,日报同源,非跨天去重
+mtd_avg,MTD累计/当月日数,AB/AB2,月/渠道,日报同源,已可用
+monthly_target,FY27月度拆分当月日均目标,AB/AB2,月/渠道/指标,FY27月度拆分Excel 12-21,原表待提供
+fy27_target,2027-03日均,AB/AB2,月/渠道/指标,FY27月度拆分Excel,Brief已提供总目标
+attainment,MTD日均/当月目标,AB/AB2,月/渠道/指标,计算,目标缺失留空
+gap,MTD日均-当月目标,AB/AB2,月/渠道/指标,计算,目标缺失留空
+forecast,P10/P50/P90及P(≥target),AB2,月/渠道,forecast,日报有；独立建模
+weekday_band,八周同weekday带,适用指标,日/渠道/指标,日报,已有
+sent,发送量，日报§5.5,EDM/Push/WhatsApp,日/渠道/策略,HubSpot / stg_push_send_log / WA待接,WA待接
+opened,打开量，日报§5.5,EDM,日/渠道/策略,HubSpot,有
+delivered,送达,WhatsApp,日/渠道/策略,WA待确认,待接
+read,已读,WhatsApp,日/渠道/策略,WA待确认,待接
+conversion,相邻阶段比率及发送→AB2,各通道适用阶段,日/渠道/策略,strategy-id,11-27起有数；历史不回填
+message_type,营销/系统通知拆分,各渠道,日/渠道/策略/类型,strategy-id,待接入
+platform,Web/App拆分,各渠道,日/渠道/策略/平台,DE-3389,preliminary
+wow,当前日比较前周同weekday,各适用指标,日/渠道/策略/指标,日报同源,12-23口径变化不跨期比较

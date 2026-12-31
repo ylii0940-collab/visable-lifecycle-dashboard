@@ -1,0 +1,17 @@
+﻿channel,strategy_id,config_key,scene,audience_condition,content,message_type,send_frequency,send_time,audience_estimate_14d,audience_note,launch_status,launch_date_or_note,priority
+Push,pn_mkt_prod_reactivation,pn_mkt_prod_reactivation:prod,全量再激活,全量减激活行为；近7天可触达,全站热销品推荐,营销,每周1次；工作日随机分布；每日≤2、每周≤3,工作日当地15:30（欧洲假日跳过）,233473,实际圈人，近7天无激活行为且可触达,已上线,,P4
+Push,pn_mkt_rfq_reactivation,pn_mkt_rfq_reactivation:rfq,全量再激活,同全量再激活人群,RFQ功能推荐,营销,每周1次；工作日随机分布；每日≤2、每周≤3,工作日当地15:30（欧洲假日跳过）,221544,与上行同池双轨，不可相加,已上线,,P4
+Push,pn_mkt_onboard_welcome,pn_mkt_onboard_welcome:welcome,Welcome,L1注册≤14天且未激活，Push授权,功能与平台介绍,营销,,,2910,注册≤14天、未激活且授权,待确认,原表：无,P5
+Push,pn_mkt_prod_search_active,pn_mkt_prod_search_active:top10,S1搜索,产品或供应商搜索；24h内无成功AB,相关产品推荐-Top10行业（AB）,营销,,,4519,与同ID个性化共享,已上线,,P3
+Push,pn_mkt_prod_search_active,pn_mkt_prod_search_active:personalized,S1搜索,同搜索推荐,个性化推荐,营销,触发一次；每人每日≤2、每周≤3,T+1h,4519,与上行共用发送轨,已上线,9/4（年份待确认）,P3
+Push,pn_mkt_rfq_search_active,pn_mkt_rfq_search_active:rfq,S1搜索,同搜索触发；发送前排除成功AB,RFQ功能推荐,营销,触发一次；每人每日≤2、每周≤3；品搜先发,T+24h,4519,与搜索推荐共用人群,已上线,,P3
+Push,pn_mkt_prod_browse_abandon,pn_mkt_prod_browse_abandon:abandon,Browse Abandonment,S1看过详情页，无AB且无Contact Click,相似产品/供应商,营销,,,,无独立策略，由浏览轨承接,未上线,浏览轨承接,P3
+Push,pn_mkt_prod_browse_active,pn_mkt_prod_browse_active:personalized,S1浏览,view_item；24h内无成功AB且无搜索,个性化推荐,营销,触发一次；每人每日≤2、每周≤3,T+1h,20318,截图参考量，待原表核对,已上线,,P3
+Push,pn_mkt_rfq_browse_active,pn_mkt_rfq_browse_active:rfq,S1浏览,同浏览触发；发送前排除成功AB,RFQ功能推荐,营销,触发一次；每人每日≤2、每周≤3；品搜先发,T+24h,20316,同浏览推荐人群，不累加,已上线,,P3
+Push,pn_mkt_prod_ab_pause,pn_mkt_prod_ab_pause:continue,S2询盘待提交,开始填单未提交，24h无成功AB,续填提醒（AB实验）,系统通知,,,11171,实际圈人：开始填单未提交且24h无AB,已上线,,P2
+Push,pn_mkt_prod_ab_pause,pn_mkt_prod_ab_pause:personalized,S2询盘待提交,同填单放弃触发,个性化推荐,营销,触发一次；每人每日≤2、每周≤3,T+1h,11171,同上行发送轨,已上线,,P2
+Push,pn_sys_rfq_failure,pn_sys_rfq_failure:failure,RFQ Failure,D10审核失败rejected或匹配失败no_match,修改指引、替代供给,系统通知,,,1086,参考：rejected/no_match且Push授权,未上线,,系统
+Push,conversation,conversation:reply,S5 Buyer No Reply,卖家已回且first_reply_from_purchaser_at为空,消息提醒,系统通知,,CNS直发,528,CNS直发不计圈选，仅参考量,已上线,CNS直发,P1
+Push,pn_mkt_prod_conversion_3h,pn_mkt_prod_conversion_3h:personalized,S4等待卖家回复,卖家3h未回复；截图24h内无成功AB条件待核,个性化推荐,营销,触发一次；每人每日≤2、每周≤3,T（触发即发）,231,参考：已发AB、卖家未回且Push授权,未上线,预计1月初；特殊hold,特殊hold
+Push,pn_mkt_new_supplier_update,pn_mkt_new_supplier_update:new,New Supplier Update,D06历史品类偏好,新供应商推荐,营销,,,15328,参考：品类偏好且Push授权,未上线,,P4
+Push,pn_mkt_buyer_returning,pn_mkt_buyer_returning:return,Returning Buyer,D08长间隔回访,回归引导及需求支持,营销,,,68,参考：回访且Push授权,未上线,,P5

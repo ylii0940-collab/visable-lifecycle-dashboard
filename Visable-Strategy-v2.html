@@ -1,0 +1,102 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Visable · Lifecycle 业务看板</title><style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 12% 0%,#17362f,transparent 55%),radial-gradient(ellipse at 95% 45%,#12303e,transparent 55%),#091119;background-attachment:fixed;color:#eff8f7;font:14px/1.6 Arial,"PingFang SC",sans-serif;margin:0;color-scheme:dark}main,header{width:94%;max-width:1500px;margin:auto}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:19px 0;border-bottom:1px solid #ffffff20}strong{font:bold 29px Arial;letter-spacing:-1px}strong i,b,em{color:#c1ff62;font-style:normal}a{color:#c8dadb;text-decoration:none;margin-left:14px}a:hover{color:#c1ff62}small,p,summary{color:#a8bfc4;font-size:13px}h1,h2,h3{margin:0 auto 0 0}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}section{margin:26px 0;scroll-margin:16px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:15px 0}article,dialog,.tile{background:linear-gradient(115deg,#ffffff0b,#ffffff03),#0d1922a8;backdrop-filter:blur(20px);border:1px solid #d9ffff21;border-radius:16px;padding:20px;box-shadow:inset 0 1px #ffffff08}button,input,select{padding:9px 12px;background:#15252f;border:1px solid #ffffff21;border-radius:8px;color:inherit;font:inherit}button,select,summary{cursor:pointer}button:hover,.selected{border-color:#bafa5c;background:#aaff5012}button{text-align:left}.tile{width:100%;display:block}.num{font:bold 34px/1.6 Arial;letter-spacing:-1px}.num small{font-weight:400;letter-spacing:0}progress{width:100%;height:10px;accent-color:#bafa5c}label{color:#a9bfc3}span{display:inline-block;background:#ffffff0c;border-radius:6px;padding:3px 8px;font-size:12px;color:#b6c9d1}.ok{color:#77ebca;background:#42efbd13}.warn{color:#ffd391;background:#ffbf5214}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}td,th{padding:13px 11px;border-bottom:1px solid #ffffff12;text-align:right}th{color:#a3bcc3;font-weight:500;background:#ffffff04}td:first-child,th:first-child{text-align:left}tbody tr:hover,.focus{background:#baff510c}td button,.icon{padding:0;border:0;background:none;color:#baff68}.icon{margin-left:5px;font-size:16px}.tag{font-size:11px;letter-spacing:2px;color:#a9e859}dialog{background:#11232e;width:min(610px,95%);color:white}dialog::backdrop{background:#010709bb}#funnel{display:flex;gap:10px;overflow:auto;margin-top:14px}#funnel div{flex:1;min-width:130px;background:#ffffff06;padding:14px;border-radius:9px;border-top:2px solid #79d7cd}code{color:#b4d7e1}hr{border:0;border-top:1px solid #ffffff19;margin:16px 0}footer{padding:20px 0 50px;color:#94acb6} @media(max-width:850px){.grid{grid-template-columns:1fr}header{gap:6px}article{padding:13px}a{margin-left:4px}h1{width:100%}}
+#roster{display:grid;grid-template-columns:1.4fr 1fr .75fr;gap:12px;margin:14px 0 20px}
+.status-group{background:#ffffff04;border:1px solid #ffffff16;border-radius:12px;padding:12px;min-width:0}
+.status-group .row{margin-bottom:9px;gap:8px}.status-group h3{font-size:15px}.status-group .total{font-size:22px;font-weight:bold;line-height:1}
+.roster-item{display:block;width:100%;text-align:left;padding:9px 8px;background:#0e1c2580;border:1px solid transparent;border-bottom:1px solid #ffffff10;border-radius:6px;margin:3px 0}
+.roster-item:hover,.roster-item.active{border-color:#baff51a0;background:#baff5111}.roster-item strong{font:600 13px Arial;letter-spacing:0;display:block;color:#e4f0ed}.roster-item code{display:block;font-size:11px;overflow-wrap:anywhere;color:#9eb9c2}.roster-item small{color:#9eb9c2;font-size:11px}.roster-item .version{color:#bbfa62}
+#list{max-height:none}#list td:nth-child(2){text-align:left;min-width:160px;white-space:normal}
+#list td:first-child{white-space:normal;min-width:214px;overflow-wrap:anywhere}.detail-title{margin-bottom:6px;color:#b9d0cf;font-size:13px}
+#versions{margin:12px 0}.warnText{color:#f6c880}
+@media(max-width:950px){#roster{grid-template-columns:1fr 1fr}}@media(max-width:600px){#roster{grid-template-columns:1fr}}
+#list th{position:sticky;top:0;background:#192c34;z-index:2}#list td:first-child{position:sticky;left:0;background:#13252d}#list th:first-child{left:0;z-index:3}</style>
+<header><strong><i>∨</i> visable</strong>　Lifecycle <a href="#top">目标总览</a><a href="#channels">渠道表现</a><a href="#strategies">策略明细</a><a href="#notes">数据口径</a><span class=warn style="margin-left:auto">离线快照 · 未连接数仓</span></header>
+<main><section id=top><div class=row><h1>Lifecycle 业务数据看板</h1><label>数据日 <input id=date type=date value=2026-12-26></label><select id=period><option>MTD 日均</option><option>单日</option><option>MTD 累计</option></select><select id=cmp><option>前周同日</option><option>当月目标</option><option>关闭对比</option></select></div>
+<p>Brief v1.1　/　参考图快照 · 2026-12-26　/　T+2 口径　/　未提供的指标显示 —，不补模拟值。</p><div class=grid id=kpi></div><article id=forecast></article></section>
+<section id=channels><div class=row><h2><b>01</b>　渠道表现</h2><select id=device><option>Web + App</option><option>Web</option><option>App</option></select></div><div id=tiles class=grid></div><article><div class=row><h3>渠道指标对比 · <small id=scope></small></h3><small>下行百分比为前周变化（如开启） · 点击渠道名查看策略　·　↗ 查看趋势</small></div><div class=scroll id=compare></div><p id=insight></p></article></section>
+<section id=strategies><div class=row><h2><b>02</b>　策略表现</h2><button id=exporter>↓ 导出当前明细</button></div><article style="margin-top:14px"><div class=row><select id=ch><option>Push</option><option>EDM</option><option>WhatsApp</option><option>全部渠道</option></select><select id=kind><option>全部类型</option><option>营销</option><option>系统通知</option></select><select id=status><option>全部状态</option><option>已上线</option><option>未上线</option><option>待确认</option></select><select id=scene><option>全部场景</option></select><input id=query placeholder="搜索策略 ID / 内容"></div><p id=count></p><div id=roster aria-label="策略状态清单"></div><div class=row><h3>策略指标明细</h3><small>左右滚动查看全部指标</small></div><div class=scroll id=list></div><p>圈选为 12-29 近 14 天参考量，不等于实际发送。共用人群不累加。同 ID 的多个内容版本单独列出，策略级实绩仅按 ID 统计。点击策略查看条件与漏斗。</p></article><article id=detail style="margin-top:14px"></article></section>
+<section><h2><b>03</b>　实验跟踪</h2><article style="margin-top:14px"><div class=scroll id=tests></div><p>实验待补充。单条策略可关联多个实验，实验组与对照组分开记录。</p></article></section>
+<article id=notes><h3>指标口径与数据限制</h3><p>AB、AB2 按买家日去重，归因路径不同。总览独立取数，不能用渠道或策略相加代替。UV 跨渠道不去重，不设目标。MTD 日均为当月每日去重值之和除以天数。达成率 ≥100% 达标，≥80% 接近，≥50% 有差距，低于 50% 显著差距。</p>
+<p>EDM 含 email、hs_email、hs_automation。Push 含 push、push_notification，无打开回传。WhatsApp 暂归 Other，日报占位 0 不作业绩判断。Web / App 为 DE-3389 预演口径，尚无拆分值。策略 ID 从 11-27 起有数，历史不回填。</p>
+<details><summary>归因风险、目标和预测说明</summary><p>UC-1068 自引用影响 Direct / Organic，合并读取，UTM 不受影响。UC-959 可能导致 Push AB2 与 UV 背离。UC-554 下 Push UV 随批量波动，取数表待确认。GA4 processed 缺口影响 campaign 级，12-23 变更前后不直接比较。八周同星期区间待补。</p><p>FY27 末日均 AB2 总目标 66，AB 106。Push 35，EDM 合规 15 / 不合规 25，WhatsApp 6。渠道预测独立建模，P50 不相加。渠道月目标待补。参考图中 EDM AB2 日均 8.9 与其他位置读数可能有出入，以日报复核为准。</p></details></article><footer>VISABLE　/　LIFECYCLE ANALYTICS　 ·　数据来源为用户提供的两张截图及 Brief，未实时更新。</footer></main>
+<dialog id=modal><div class=row><h3 id=mt></h3><button onclick="el('modal').close()">关闭</button></div><p><select id=range><option value=7>近 7 天</option><option value=14>近 14 天</option><option value=28>近 28 天</option><option value=0>本月</option></select></p><div id=chart></div></dialog>
+<script>
+const el=x=>document.getElementById(x),val=x=>el(x).value,ix=x=>el(x).selectedIndex,fmt=x=>x==null?'—':x.toLocaleString('en-US'),pct=(a,b)=>a==null||!b?'—':(100*a/b).toFixed(2)+'%',delta=(a,b)=>a==null||!b?'—':(a>=b?'+':'')+((a/b-1)*100).toFixed(1)+'%',table=(h,r)=>'<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(l=>'<tr>'+l.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const channels=['Push','EDM','WhatsApp'],metrics=['发送','打开','送达','已读','UV','AB','AB2'],day='2026-12-26',prior='2026-12-19'
+const daily={
+[day]:[[2883,null,null,null,334,25,14],[37382,720,null,null,322,5,8],[],[null,null,null,null,null,30,22]],
+[prior]:[[null,null,null,null,294,23,18],[null,null,null,null,348,13,7],[],[]]}
+const avg=[[null,null,null,null,null,27.4,21.8],[null,null,null,null,null,12,8.9],[],[null,null,null,null,null,39.4,30.7]]
+const raw=[
+['prod_reactivation','全量再激活','全站热销品推荐',233473,'P4',1,'近 7 天可触达且无激活动作','每周 1 次 · 工作日当地 15:30'],
+['rfq_reactivation','全量再激活','RFQ 功能推荐',221544,'P4',1,'与全量商品推荐同池，双轨不可相加','每周 1 次 · 工作日当地 15:30'],
+['onboard_welcome','Welcome','平台功能介绍',2910,'P5',2,'注册 14 天内未激活，已授权','待确认'],
+['prod_search_active','搜索推荐','Top 10 行业推荐 / 个性化推荐',4519,'P3',1,'搜索后无有效询盘，两个版本共用 ID','T+1h · 图示 9/4'],
+['rfq_search_active','搜索推荐','RFQ 功能推荐',4519,'P3',1,'与搜索推荐同池，发送前排除已 AB','T+24h'],
+['prod_browse_abandon','浏览放弃','相似产品 / 供应商',null,'P3',0,'看过详情，未联系，无 AB，浏览轨承接','待确认'],
+['prod_browse_active','浏览推荐','个性化推荐',20318,'P3',1,'浏览未搜索且无 AB','T+1h'],
+['rfq_browse_active','浏览推荐','RFQ 功能推荐',20316,'P3',1,'与浏览推荐同池，发送前排除已 AB','T+24h'],
+['prod_ab_pause','询盘待提交','续填提醒 / 个性化推荐',11171,'P2',1,'开始填单未提交且无 AB，同 ID 双版本','营销 T+1h','混合'],
+['pn_sys_rfq_failure','RFQ Failure','修改指引 / 替代供应',1086,'系统',0,'审核失败或匹配失败','待确认','系统通知'],
+['conversation','买家未回复','消息提醒',528,'P1',1,'卖家已回复，买家未回应','CNS 直发','系统通知'],
+['prod_conversion_3h','等待卖家回复','个性化推荐',231,'Hold',0,'发出 AB 后 3 小时未获回复','命中即发 · 原表预计 1 月初'],
+['new_supplier_update','新供应商','新供应商推荐',15328,'P4',0,'历史品类偏好与授权','待确认'],
+['buyer_returning','回访买家','回归引导与需求支持',68,'P5',0,'长间隔回访且授权','待确认']]
+const strategies=raw.map(([id,s,content,n,p,state,rule,time,type='营销'])=>({id:id.startsWith('pn_')||id==='conversation'?id:'pn_mkt_'+id,s,content,n,p,state:['未上线','已上线','待确认'][state],rule,time,type,c:0,launch:undefined,data:{}}))
+const variants={
+pn_mkt_prod_search_active:[{content:'相关产品推荐 - Top 10 行业（AB）',type:'营销',launch:'已上线',time:'原表未注明'},{content:'个性化推荐',type:'营销',launch:'已上线（9/4，年份待确认）',time:'T+1h'}],
+pn_mkt_prod_ab_pause:[{content:'续填提醒（AB 实验）',type:'系统通知',launch:'已上线',time:'原表未注明'},{content:'个性化推荐',type:'营销',launch:'已上线',time:'T+1h'}]
+};
+for (const st of strategies){st.versions=variants[st.id]||[{content:st.content,type:st.type,launch:st.state==='待确认'?'原表：无':st.state,time:st.time}];if(st.id==='pn_mkt_prod_conversion_3h')st.launch='预计 1 月初';}
+const paths=[[ 0,4,5,6],[0,1,4,5,6],[0,2,3,5,6]],offset=(d,n)=>new Date(Date.parse(d)+86400000*n).toISOString().slice(0,10)
+let selected=0,downloadRows=[],trend
+function get(c,j,d=val('date'),mode=ix('period'),idx=-1){
+if(ix('device'))return null
+const one=x=>idx<0?daily[x]?.[c]?.[j]:strategies[idx].data[x]?.[j]
+if(mode===1)return one(d)
+if(mode===0&&idx<0&&d===day)return avg[c][j]
+let total=0,n=+d.slice(-2)
+for(let i=0;i<n;i++){let v=one(offset(d,-i));if(v==null)return null;total+=v}
+return mode===2?total:total/n}
+function icon(c,j,i=-1){return '<button class=icon title="查看每日趋势" onclick="plot('+[c,j,i]+')">↗</button>'}
+function plot(c,j,i){trend=[c,j,i];el('mt').textContent=(i>=0?strategies[i].id:channels[c]||'Lifecycle')+' · '+metrics[j]+' 每日趋势';draw();el('modal').showModal()}
+function draw(){let [c,j,i]=trend,d=val('date'),n=+val('range')||+d.slice(-2),xs=Array.from({length:n},(_,k)=>offset(d,k-n+1)),ys=xs.map(x=>get(c,j,x,1,i)),max=Math.max(1,...ys.filter(x=>x!=null))
+el('chart').innerHTML='<small>'+xs[0]+' — '+d+'</small><svg width="100%" viewBox="0 0 520 185">'+ys.map((v,k)=>{let x=35+k*450/(n-1),y=151-118*v/max;return '<path stroke="#41545b" d="M'+x+' 151v5"/>'+(v==null?'':'<path stroke="#aaff55" stroke-width="5" d="M'+x+' 151V'+y+'"/><text fill="white" text-anchor="middle" x="'+x+'" y="'+(y-8)+'">'+fmt(v)+'</text><text x="'+x+'" y="177" text-anchor="middle" font-size="11" fill="#abcccd">'+xs[k].slice(5)+'</text>')}).join('')+'</svg><p>仅绘制已有数据，空白日期没有记录。12-23 前后口径有变化。</p>'}
+function pick(c){el('ch').selectedIndex=c;for(let id of ['scene','kind','status'])el(id).selectedIndex=0;el('query').value='';render();el('strategies').scrollIntoView()}
+function channelValue(c,j,d=val('date')){return get(c,j,d,ix('period')===0?1:ix('period'))}
+function render(){
+let d=val('date')||day;el('date').value=d;let current=d===day&&!ix('device'),mode=ix('period'),m=+d.slice(5,7)===12&&d.startsWith('2026'),prev=offset(d,-7)
+el('kpi').innerHTML=[6,5].map((j,i)=>{let v=get(3,j),g=m?[38.3,40.6][i]*(mode===2?+d.slice(-2):1):null,r=g&&v!=null?v/g:null
+return '<article><div class=row><h3>'+metrics[j]+' · '+val('period')+icon(3,j)+'</h3><span class=warn>'+(r==null?'待补数据':r>=1?'达标':r>=.8?'接近':r>=.5?'有差距':'显著差距')+'</span></div><div class=num>'+fmt(v)+' <small>/ '+fmt(g)+'</small></div><progress max="1" value="'+(r||0)+'"></progress><p>达成 '+pct(v,g)+'　目标差值 '+(r==null?'—':(v-g).toFixed(1))+'</p><small>FY27 日均 '+[66,106][i]+(ix('cmp')===0?'　较前周 '+delta(v,get(3,j,prev)):'')+'</small></article>'}).join('')+'<article><h3>UV · '+(mode===2?'MTD 累计':'单日')+'</h3><div class=num><small>EDM</small> '+fmt(channelValue(1,4))+icon(1,4)+'　<small>Push</small> '+fmt(channelValue(0,4))+icon(0,4)+'</div><p>按渠道展示，不相加，不设目标。</p><small>WhatsApp　待独立归因</small></article>'
+el('forecast').innerHTML='<div class=row><h3>AB2 月度日均预测</h3><span>Lifecycle 合并预测</span></div>'+(current?'<div class=row style="margin-top:12px"><b>P10　28.1</b>　 P50　29.4　 P90　31.4　｜　目标 38.3　｜　P50 达成 76.76%　<span class=warn>达标概率 约 0.8%</span></div>':'<p>该日期或平台暂无预测。</p>')+'<small>渠道独立预测待补，不能累加分渠道 P50。</small>'
+el('tiles').innerHTML=channels.map((c,i)=>'<button class="tile '+(ix('ch')===i?'selected':'')+'" onclick="pick('+i+')"><div class=row><h3>'+c+'</h3><span>'+['8 已上线 · 5 未上线 · 1 待确认','策略待定','归属 Other'][i]+'</span></div><div class=num>'+fmt(get(i,6))+' <small>AB2 · '+val('period')+'</small></div>AB　'+fmt(get(i,5))+'　 ·　 UV　'+fmt(get(i,4))+'<p>FY27 AB2 日均目标 '+['35','15 / 25','6'][i]+'　　查看策略 →</p></button>').join('')
+el('scope').textContent=mode===2?'MTD 累计':'单日实绩';el('compare').innerHTML=table(['渠道',...metrics,'打开率','发送→UV','UV→AB','UV→AB2','发送→AB2','八周同星期带'],channels.map((c,i)=>{let v=metrics.map((_,j)=>channelValue(i,j));return ['<button onclick="pick('+i+')">'+c+' →</button>',...v.map((x,j)=>paths[i].includes(j)?fmt(x)+icon(i,j)+(ix('cmp')===0?'<br><small>'+delta(x,channelValue(i,j,prev))+'</small>':''):'—',),pct(v[1],v[0]),pct(v[4],v[0]),pct(v[5],v[4]),pct(v[6],v[4]),pct(v[6],v[0]),'待补']}))
+el('insight').textContent=(current?'12-26 单日 Push AB2 为 14，EDM 为 8。 ':'')+'跨 12-23 对比仅供核对。渠道月目标未提供，暂不判定目标缺口归属。'+(ix('device')?'平台拆分 preliminary，待接入。':'')
+listing()}
+function openStrategy(i){let s=strategies[i];el('ch').selectedIndex=s.c;for(let id of ['scene','kind','status'])el(id).selectedIndex=0;el('query').value='';selected=i;render();el('detail').scrollIntoView({behavior:'smooth',block:'start'})}
+function setStatus(i){el('status').selectedIndex=ix('status')===i?0:i;listing()}
+function listing(){
+let rows=strategies.map((s,i)=>({...s,i})).filter(s=>(ix('ch')===3||s.c===ix('ch'))&&(!ix('kind')||s.type===val('kind')||s.type==='混合')&&(!ix('status')||s.state===val('status'))&&(!ix('scene')||s.s===val('scene'))&&[s.id,s.s,s.content].join(' ').toLowerCase().includes(val('query').trim().toLowerCase()))
+if(!rows.some(s=>s.i===selected))selected=rows[0]?.i
+const scope=strategies.map((s,i)=>({...s,i})).filter(s=>ix('ch')===3||s.c===ix('ch'));
+el('roster').innerHTML=['已上线','未上线','待确认'].map((state,k)=>{
+ const group=scope.filter(s=>s.state===state)
+ return '<div class="status-group"><div class="row"><h3>'+state+' <small>'+group.length+' 个 ID</small></h3><button onclick="setStatus('+(k+1)+')" class="'+(ix('status')===k+1?'selected':'')+'">'+(ix('status')===k+1?'取消筛选':'筛选')+'</button></div>'+ (group.length?group.map(s=>'<button type="button" onclick="openStrategy('+s.i+')" class="roster-item '+(s.i===selected?'active':'')+'"><strong>'+s.s+' · '+s.content+'</strong><code>'+s.id+'</code><small>'+(s.versions.length>1?'<span class="version">'+s.versions.length+' 个内容版本</span> · ':'')+s.p+' · '+(s.state==='待确认'?'原表状态：无':s.launch||s.state)+'</small></button>').join(''):'<p>'+(scope.length?'无此类状态':'策略清单待上传')+'</p>')+'</div>'
+}).join('')
+let path=paths[ix('ch')]||metrics.map((_,j)=>j),head=['策略 ID','场景','渠道','类型','状态','上线日期','优先级','圈选参考',...path.map(j=>metrics[j]),'发送→AB2']
+el('count').textContent='当前渠道共 '+scope.length+' 个策略 ID / '+scope.reduce((n,s)=>n+s.versions.length,0)+' 条内容配置　｜　指标表当前显示 '+rows.length+' 个 ID　｜　策略级实绩待补'
+downloadRows=[head]
+el('list').innerHTML=table(head,rows.map(s=>{let v=metrics.map((_,j)=>get(s.c,j,val('date'),ix('period'),s.i)),l=[s.id,s.s,channels[s.c],s.type,s.state,s.launch||'—',s.p,fmt(s.n),...path.map(j=>fmt(v[j])),pct(v[6],v[0])]
+downloadRows.push([...l]);l[0]='<button onclick="selected='+s.i+';listing();el(\'detail\').scrollIntoView()">'+(s.i===selected?'▸ ':'')+s.id+'</button>';l[1]=s.s+'<br><small>'+s.content+'</small>';l[4]='<span class="'+(s.state==='已上线'?'ok':s.state==='未上线'?'warn':'')+'">'+s.state+'</span>';path.forEach((j,k)=>l[8+k]+=icon(s.c,j,s.i));return l}))
+let s=strategies[selected],c=s?.c??ix('ch')
+if(!s){el('detail').innerHTML='<h3>'+val('ch')+'</h3><p>'+([1,2].includes(c)?'策略 ID、场景和上线日期待定。':'未找到符合条件的策略。')+'</p>'+(paths[c]||[]).map(j=>metrics[j]).join('　→　');return}
+let v=metrics.map((_,j)=>get(c,j,val('date'),ix('period'),selected))
+el('detail').innerHTML='<div class=detail-title>单条策略详情 · 点击状态清单或指标表中的任意 ID 切换</div><div class=row><h3>'+s.s+'　<code>'+s.id+'</code></h3><span>'+s.state+'</span></div><p>'+s.rule+'　 ·　'+s.content+'　 ·　'+s.time+'</p><div id=versions><div class=row><h3>内容版本（'+s.versions.length+'）</h3><small>同 ID 版本暂不拆分实绩</small></div><div class=scroll>'+table(['内容','消息类型','上线状态','发送时间'],s.versions.map(v=>[v.content,v.type,v.launch,v.time]))+'</div></div><div id=funnel>'+paths[c].map((j,k)=>'<div>'+metrics[j]+icon(c,j,selected)+'<h2>'+fmt(v[j])+'</h2><small>'+(k?'上一步转化 '+pct(v[j],v[paths[c][k-1]]):'起点')+'</small>'+(ix('cmp')===0?'<br><small>较前周 '+delta(v[j],get(c,j,offset(val('date'),-7),ix('period'),selected))+'</small>':'')+'</div>').join('')+'</div><p>发送 → AB2　'+pct(v[6],v[0])+'　 ·　AB 与 AB2 归因不同，逐级比率仅作观察。营销须订阅，通用频控每人每日 ≤2、每周 ≤3。</p>'
+}
+el('scene').innerHTML+=[...new Set(strategies.map(s=>s.s))].map(x=>'<option>'+x+'</option>').join('')
+el('tests').innerHTML=table(['实验 ID','策略 ID','渠道','状态','起止时间','实验组','对照组','目标指标','提升幅度','风险点'],[])
+for(let id of ['date','period','cmp','device','ch','scene','kind','status'])el(id).onchange=render
+el('query').oninput=listing;el('range').onchange=draw
+el('exporter').onclick=()=>{let a=document.createElement('a');a.download='Lifecycle-'+val('date')+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+[[val('date'),val('period'),val('device'),'圈选参考 12-29 近14天'],...downloadRows].map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+render()
+</script></html>
